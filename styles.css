@@ -1,5 +1,5 @@
 /* ===========================================================
-   PRO BROS RESTORATION — brand system
+   DRYCO DISASTER RECOVERY — brand system
    Type:  Archivo (display)  /  Public Sans (text)
    Color: navy + brand blue (from logo) + safety red for urgency
    =========================================================== */
@@ -125,7 +125,7 @@ p{margin:0}
 .header.scrolled{box-shadow:0 6px 22px rgba(13,43,71,.10)}
 .header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .brand{display:flex;align-items:center;gap:13px}
-.brand img{height:46px;width:auto}
+.brand img{height:60px;width:auto}
 .brand .wm{display:flex;flex-direction:column;line-height:1}
 .brand .wm .n{font-family:var(--font-d);font-weight:800;font-size:1.18rem;letter-spacing:.01em;color:var(--navy)}
 .brand .wm .n b{color:var(--steel)}
@@ -180,6 +180,9 @@ p{margin:0}
 .hero .trust-row .ti .i{width:20px;height:20px;color:var(--brand-bright)}
 .hero-figure{position:relative}
 .hero-figure .ph{aspect-ratio:4/4.4;min-height:380px}
+/* logo panel standing in for the crew photo until a DryCo one is ready */
+.hero-figure .hero-cover{background:linear-gradient(150deg,#1c5a94 0%,var(--navy-2) 48%,var(--navy) 100%);border:1px solid rgba(255,255,255,.14)}
+.hero-figure .hero-cover img{inset:0;margin:auto;width:66%;height:auto;object-fit:contain}
 .hero-figure .badge-card{position:absolute;left:-26px;bottom:26px;background:#fff;color:var(--t-1);
   border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-lg)}
 .hero-figure .badge-card .ic{width:46px;height:46px;border-radius:10px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
@@ -468,7 +471,7 @@ p{margin:0}
    ========================================================= */
 .footer{background:var(--ink);color:#9fb0c0;padding-top:72px;padding-bottom:30px;font-size:.95rem}
 .footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.10)}
-.footer .fbrand img{height:54px;width:auto;margin-bottom:18px}
+.footer .fbrand img{height:84px;width:auto;margin-bottom:18px}
 .footer .fbrand .wm .n{font-family:var(--font-d);font-weight:800;font-size:1.2rem;color:#fff;letter-spacing:.01em}
 .footer .fbrand .wm .n b{color:#9fb6cc}
 .footer .fbrand p{margin-top:14px;max-width:300px;color:#8ea0b2}
@@ -500,5 +503,6 @@ p{margin:0}
   .hero-figure .ph,.why-figure .ph{aspect-ratio:4/3;min-height:0}
   .area-figure .ph{aspect-ratio:1/1;min-height:0}
   /* under the photo, so it doesn't cover the crew's faces */
+  .hero-figure .hero-cover{aspect-ratio:16/9}
   .hero-figure .badge-card{position:static;margin-top:12px}
 }
