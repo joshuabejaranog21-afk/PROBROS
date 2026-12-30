@@ -442,6 +442,8 @@ p{margin:0}
 .fld.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-card .btn{width:100%;margin-top:6px}
 .form-note{margin-top:14px;font-size:.85rem;color:var(--t-3);text-align:center}
+.form-error{margin-top:14px;padding:12px 14px;border-radius:9px;background:#fdecea;color:var(--alert-dark);font-size:.95rem;font-weight:600}
+.form-error a{color:inherit;text-decoration:underline;white-space:nowrap}
 .form-success{display:none;text-align:center;padding:18px 4px}
 .form-success.show{display:block}
 .form-success .ic{width:64px;height:64px;border-radius:50%;background:#e6f7ee;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
