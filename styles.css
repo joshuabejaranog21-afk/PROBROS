@@ -180,6 +180,9 @@ p{margin:0}
 .hero .trust-row .ti .i{width:20px;height:20px;color:var(--brand-bright)}
 .hero-figure{position:relative}
 .hero-figure .ph{aspect-ratio:4/4.4;min-height:380px}
+/* logo panel standing in for the crew photo until a DryCo one is ready */
+.hero-figure .hero-cover{background:linear-gradient(150deg,#1c5a94 0%,var(--navy-2) 48%,var(--navy) 100%);border:1px solid rgba(255,255,255,.14)}
+.hero-figure .hero-cover img{inset:0;margin:auto;width:66%;height:auto;object-fit:contain}
 .hero-figure .badge-card{position:absolute;left:-26px;bottom:26px;background:#fff;color:var(--t-1);
   border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-lg)}
 .hero-figure .badge-card .ic{width:46px;height:46px;border-radius:10px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
@@ -500,5 +503,6 @@ p{margin:0}
   .hero-figure .ph,.why-figure .ph{aspect-ratio:4/3;min-height:0}
   .area-figure .ph{aspect-ratio:1/1;min-height:0}
   /* under the photo, so it doesn't cover the crew's faces */
+  .hero-figure .hero-cover{aspect-ratio:16/9}
   .hero-figure .badge-card{position:static;margin-top:12px}
 }
