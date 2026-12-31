@@ -227,18 +227,29 @@ p{margin:0}
 @media(max-width:920px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
 
-/* property types served, under the service cards */
-.serve{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;align-items:center}
-.serve-head h3{font-size:1.32rem}
-.serve-head p{margin-top:10px;color:var(--t-2);font-size:1rem}
-.serve-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.serve-list li{display:flex;gap:14px;align-items:flex-start;color:var(--t-2);font-size:.95rem;line-height:1.45}
-.serve-list strong{display:block;margin-bottom:3px;font-family:var(--font-d);font-weight:700;font-size:1rem;color:var(--t-1)}
-.serve-list .ic{flex:none;width:42px;height:42px;border-radius:10px;background:#eaf2fb;display:flex;align-items:center;justify-content:center}
-.serve-list .ic .i{width:21px;height:21px;color:var(--brand)}
-@media(max-width:920px){.serve{grid-template-columns:1fr}}
-@media(max-width:600px){.serve{padding:24px 20px}.serve-list{grid-template-columns:1fr;gap:18px}}
+/* property types: one large photo block each, sides alternating */
+.props-list{margin-top:48px;display:grid;gap:clamp(28px,4vw,48px)}
+.prop{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.prop-photo{position:relative;margin:0;min-height:460px;background:var(--paper-2)}
+.prop-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prop-photo figcaption{position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:8px;background:rgba(10,24,38,.85);color:#fff;font-family:var(--font-d);font-weight:600;font-size:.9rem}
+.prop:nth-child(even){grid-template-columns:1fr 1.25fr}
+.prop:nth-child(even) .prop-photo{order:2}
+.prop-copy{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.prop-tag{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:9px;background:#eaf2fb;color:var(--brand);font-family:var(--font-d);font-weight:700;font-size:.95rem}
+.prop-tag .i{width:20px;height:20px}
+.prop h3{margin-top:20px;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.1}
+.prop p{margin-top:14px;color:var(--t-2);font-size:1.05rem}
+.prop ul{list-style:none;margin:20px 0 28px;padding:0;display:grid;gap:10px}
+.prop li{display:flex;gap:10px;align-items:center;font-family:var(--font-d);font-weight:600;color:var(--t-1)}
+.prop li .i{width:18px;height:18px;color:var(--brand);flex:none}
+@media(max-width:860px){
+  .prop,.prop:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .prop-photo figcaption{left:auto;bottom:auto;right:12px;top:12px;padding:6px 11px;font-size:.8rem}
+  .prop:nth-child(even) .prop-photo{order:0}
+  .prop-photo{min-height:0;aspect-ratio:16/10}
+}
+@media(max-width:560px){.prop-photo{aspect-ratio:4/3}.prop .btn{width:100%}}
 
 /* =========================================================
    WHY US
