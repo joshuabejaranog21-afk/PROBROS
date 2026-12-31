@@ -40,33 +40,27 @@
     });
   });
 
-  // before/after compare slider
-  var compare = document.getElementById('compare');
-  if (compare) {
-    var afterLayer = document.getElementById('afterLayer');
-    var handle = document.getElementById('handle');
+  // before/after compare sliders (vertical swipes still scroll the page)
+  document.querySelectorAll('.compare').forEach(function (compare) {
+    var after = compare.querySelector('.after');
+    var handle = compare.querySelector('.handle');
     var dragging = false;
     function setPos(clientX) {
       var rect = compare.getBoundingClientRect();
-      var x = clientX - rect.left;
-      var pct = Math.max(4, Math.min(96, (x / rect.width) * 100));
-      afterLayer.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+      var pct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
+      after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
       handle.style.left = pct + '%';
     }
-    function start(e){ dragging = true; e.preventDefault(); }
-    function move(e){
-      if (!dragging) return;
-      var cx = e.touches ? e.touches[0].clientX : e.clientX;
-      setPos(cx);
-    }
-    function end(){ dragging = false; }
-    compare.addEventListener('mousedown', function(e){ start(e); setPos(e.clientX); });
-    compare.addEventListener('touchstart', function(e){ start(e); setPos(e.touches[0].clientX); }, { passive: false });
-    window.addEventListener('mousemove', move);
-    window.addEventListener('touchmove', move, { passive: false });
-    window.addEventListener('mouseup', end);
-    window.addEventListener('touchend', end);
-  }
+    compare.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      compare.setPointerCapture(e.pointerId);
+      setPos(e.clientX);
+    });
+    compare.addEventListener('pointermove', function (e) { if (dragging) setPos(e.clientX); });
+    ['pointerup', 'pointercancel'].forEach(function (t) {
+      compare.addEventListener(t, function () { dragging = false; });
+    });
+  });
 
   // lead form: FormSubmit emails each request to the business inbox
   var FORM_ENDPOINT = 'https://formsubmit.co/ajax/erick@drycousa.com';
