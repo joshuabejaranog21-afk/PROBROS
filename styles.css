@@ -359,9 +359,10 @@ p{margin:0}
   .job-strip.one .job{grid-column:1/-1}
 }
 @media(max-width:560px){
-  .jobs-grid,.job-strip,.job-strip.one,.jobs-more-grid{grid-template-columns:1fr}
-  .jobs-row{gap:12px}
-  .job-strip .job,.jobs-more-grid .job{aspect-ratio:5/4}
+  .jobs-grid,.job-strip,.job-strip.one{grid-template-columns:1fr}
+  .jobs-more-grid{grid-template-columns:1fr 1fr}
+  .jobs-row,.jobs-more-grid{gap:12px}
+  .job-strip .job{aspect-ratio:5/4}
   .jobs-grid .job.tall{grid-row:auto;aspect-ratio:5/4}
 }
 
